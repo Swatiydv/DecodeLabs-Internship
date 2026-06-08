@@ -1,0 +1,308 @@
+/* ==========================================================================
+   Design Tokens (2025 Aesthetics: Warmth & Grounding Palette)
+   ========================================================================== */
+:root {
+    --color-mocha-mousse: #A27B5C;  /* Stability - Core Accents */
+    --color-ethereal-blue: #A9C4EB; /* Trust - Highlights */
+    --color-moonlit-grey:  #F2F0EA; /* Refinement - Warm Base Background */
+    --color-dark-slate:   #2C3639;
+    --color-pure-white:   #FFFFFF;
+    --color-muted-grey:   #7A7875;
+    
+    --font-headline: 'Inter', sans-serif;
+    --font-body: 'Open Sans', sans-serif;
+}
+
+/* Fluid Typography */
+html {
+    font-size: clamp(14px, 1.1vw, 17px);
+    box-sizing: border-box;
+}
+
+*, *:before, *:after {
+    box-sizing: inherit;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    font-weight: 400;
+    color: var(--color-dark-slate);
+    background-color: var(--color-moonlit-grey);
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Flexbox micro components positioning */
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--color-pure-white);
+    padding: 1.2rem 5%;
+    border-bottom: 3px solid var(--color-mocha-mousse);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: var(--font-headline);
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.logo span {
+    color: var(--color-mocha-mousse);
+}
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--color-muted-grey);
+    font-weight: 500;
+}
+
+.nav-link.active {
+    color: var(--color-mocha-mousse);
+}
+
+.btn-primary {
+    background-color: var(--color-mocha-mousse);
+    color: var(--color-pure-white);
+    border: none;
+    padding: 0.6rem 1.2rem;
+    font-family: var(--font-headline);
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+/* Macro Layout Structure (Mobile-First CSS Grid Floor Plan) */
+.layout-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1.5rem 5%;
+    flex: 1;
+}
+
+.sidebar {
+    background-color: var(--color-pure-white);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 5px solid var(--color-ethereal-blue);
+    height: fit-content;
+}
+
+.sidebar h3 {
+    font-family: var(--font-headline);
+    margin-bottom: 1rem;
+}
+
+.filter-group ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.filter-btn {
+    background: var(--color-moonlit-grey);
+    border: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.filter-btn.active {
+    background-color: var(--color-mocha-mousse);
+    color: var(--color-pure-white);
+}
+
+.hero-section {
+    background-color: var(--color-pure-white);
+    padding: 2.5rem 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+/* Card Styling Components */
+.card {
+    background-color: var(--color-pure-white);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-img-placeholder {
+    height: 150px;
+    background-color: var(--color-ethereal-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-headline);
+    font-weight: 600;
+}
+
+.card-info {
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.rating-badge {
+    background-color: #E2F0D9;
+    color: #385723;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+
+.card-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 1rem;
+}
+
+/* Cart Panel Configurations */
+.cart-panel {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    max-width: 400px;
+    height: 100%;
+    background-color: var(--color-pure-white);
+    box-shadow: -4px 0 15px rgba(0,0,0,0.1);
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    transition: right 0.3s ease;
+}
+
+.cart-panel.open {
+    right: 0;
+}
+
+.cart-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--color-moonlit-grey);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#cart-close {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+.cart-items {
+    padding: 1.5rem;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--color-moonlit-grey);
+    padding-bottom: 0.5rem;
+}
+
+.cart-footer {
+    padding: 1.5rem;
+    background-color: var(--color-moonlit-grey);
+}
+
+.checkout-btn {
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.site-footer {
+    background-color: var(--color-dark-slate);
+    color: var(--color-moonlit-grey);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.85rem;
+    margin-top: auto;
+}
+
+/* Media Queries (Macro Layout Expansion) */
+@media (min-width: 768px) {
+    .sidebar h3 { margin-bottom: 0.5rem; }
+    .sidebar theme-group ul { flex-direction: column; }
+    .content-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+    .layout-container { grid-template-columns: 240px 1fr; }
+    .content-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Replacing the placeholder style with a proper image crop mask container */
+.card-img-container {
+    height: 180px;
+    position: relative;
+    overflow: hidden;
+    background-color: #E2E0DA; /* Fallback background color while loading */
+}
+
+.card-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Crops the photo cleanly into the frame layout size */
+    transition: transform 0.3s ease;
+}
+
+/* Zoom effect on card hover */
+.card:hover .card-photo {
+    transform: scale(1.05);
+}
+
+/* Floating label styling over the picture block */
+.card-badge-tag {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background-color: var(--color-mocha-mousse);
+    color: var(--color-pure-white);
+    font-size: 0.75rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    font-family: var(--font-headline);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}

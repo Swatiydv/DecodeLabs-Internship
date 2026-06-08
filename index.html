@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZestyBites | Pure Vanilla Food Delivery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="logo">Zesty<span>Bites</span></div>
+        <nav class="site-nav">
+            <a href="#" class="nav-link active" data-target="all">All Restaurants</a>
+            <button class="btn-primary" id="cart-toggle">View Cart (<span id="cart-count">0</span>)</button>
+        </nav>
+    </header>
+
+    <div class="layout-container">
+        
+        <aside class="sidebar">
+            <h3>Filter Hierarchy</h3>
+            <div class="filter-group">
+                <label class="filter-label">Cuisine Type</label>
+                <ul>
+                    <li><button class="filter-btn active" data-filter="all">All Cuisines</button></li>
+                    <li><button class="filter-btn" data-filter="Italian">Italian</button></li>
+                    <li><button class="filter-btn" data-filter="Asian">Asian</button></li>
+                    <li><button class="filter-btn" data-filter="American">American</button></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <section class="hero-section">
+                <h1>Discover the Best Food & Drinks</h1>
+                <p class="subtitle">Experience pure responsive delivery architectures mapped straight to your doorstep.</p>
+            </section>
+
+            <div class="content-grid" id="restaurant-grid">
+                </div>
+        </main>
+    </div>
+
+    <div class="cart-panel" id="cart-panel">
+        <div class="cart-header">
+            <h2>Your Order</h2>
+            <button id="cart-close">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <p class="empty-msg">Your cart is currently empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">Total: $<span id="cart-total-val">0.00</span></div>
+            <button class="btn-primary checkout-btn" id="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 DecodeLabs Internship Program. Designed with absolute responsive logic and strict WCAG compliance.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
